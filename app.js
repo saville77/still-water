@@ -77,4 +77,36 @@
   put("verse", tonight.verse);
   put("verse-ref", "\u2014 " + tonight.ref);
   put("question", tonight.question);
+
+  /* Guestbook: posts a plain-text note to the Worker, which emails it for
+     review. Nothing is stored in the browser and nothing is published here. */
+  var form = document.getElementById("guestbook-form");
+  if (form) {
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var note = (document.getElementById("gb-note").value || "").trim();
+      var name = (document.getElementById("gb-name").value || "").trim();
+      var website = (document.getElementById("gb-website").value || "").trim();
+      var status = document.getElementById("gb-status");
+      var btn = document.getElementById("gb-submit");
+      if (note.length < 2) { status.textContent = "Please write a short note."; return; }
+      if (note.length > 500) { status.textContent = "Please keep the note under 500 characters."; return; }
+      btn.disabled = true;
+      status.textContent = "Sending your note\u2026";
+      fetch("https://still-water-guestbook.openmausbot-hq.workers.dev/api/note", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, note: note, website: website, page: "https://afroclix.com/" })
+      }).then(function (r) { return r.json(); }).then(function (data) {
+        if (data && data.ok) {
+          status.textContent = data.message || "Thank you \u2014 your note has been sent.";
+          form.reset();
+        } else {
+          status.textContent = (data && data.error) || "The note could not be sent. Please try again.";
+        }
+      }).catch(function () {
+        status.textContent = "The note could not be sent. Please try again.";
+      }).then(function () { btn.disabled = false; });
+    });
+  }
 })();

@@ -168,6 +168,38 @@ main {
 .foot p { margin: 0.2rem 0; }
 .tiny { font-size: 0.8rem; }
 
+
+/* Guestbook */
+.guestbook-form { margin-top: 1.2rem; display: grid; gap: 0.45rem; }
+.field-label { font-size: 0.85rem; letter-spacing: 0.05em; color: var(--ink-soft); }
+.optional { color: var(--ink-dim); font-weight: normal; }
+.guestbook-form input[type="text"], .guestbook-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--ink);
+  border: 1px solid rgba(240, 200, 120, 0.28);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1rem;
+}
+.guestbook-form textarea { resize: vertical; min-height: 6rem; }
+.guestbook-form button {
+  justify-self: start;
+  margin-top: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  background: transparent;
+  color: var(--lamp);
+  border: 1px solid rgba(240, 200, 120, 0.55);
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+}
+.guestbook-form button:hover { background: var(--lamp-soft); }
+.guestbook-form button[disabled] { opacity: 0.6; cursor: wait; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.gb-status { min-height: 1.2em; margin: 0.3rem 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+
 @media (max-width: 640px) {
   .door { padding: 4.5rem 1.2rem 2.5rem; }
   .room { padding: 1.7rem 1.3rem; margin-bottom: 3.5rem; }

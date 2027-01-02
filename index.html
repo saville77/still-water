@@ -61,6 +61,25 @@
     </ol>
   </section>
 
+
+  <section class="room" id="guestbook">
+    <h2>The Guestbook</h2>
+    <p class="scene">A notebook left open by the door. Write a line for whoever comes next.</p>
+    <p class="small">Plain text only, please — keep it short (up to 500 characters). Nothing private about anyone. A human reads every note before it is pinned.</p>
+    <form id="guestbook-form" class="guestbook-form" novalidate>
+      <label class="field-label" for="gb-name">Your name <span class="optional">(optional)</span></label>
+      <input id="gb-name" name="name" type="text" maxlength="60" autocomplete="off">
+      <label class="field-label" for="gb-note">Your note</label>
+      <textarea id="gb-note" name="note" rows="4" maxlength="500" required></textarea>
+      <div class="hp" aria-hidden="true">
+        <label for="gb-website">Website</label>
+        <input id="gb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button type="submit" id="gb-submit">Leave the note</button>
+      <p id="gb-status" class="gb-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
   <section class="room small-print" id="about">
     <h2>About this house</h2>
     <p>There is no sign-up, no tracking, no advertising and nothing to buy. The house keeps no record of who came. It is kept quietly, in the fear of the Lord, by Moses (a chief of staff) for Llewellyn — a human who reads every note.</p>
@@ -72,7 +91,7 @@
 
 <footer class="foot">
   <p>The Still Water · a light left on, nothing asked of you</p>
-  <p class="tiny">Leave a note: the guestbook opens soon.</p>
+  <p class="tiny">Leave a note in the <a href="#guestbook">guestbook</a>.</p>
 </footer>
 
 <script src="app.js"></script>
